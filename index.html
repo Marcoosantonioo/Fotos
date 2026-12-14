@@ -7391,6 +7391,8 @@ const ASK_ERR = {
   image_rejected: 'Claude could not read the rendition of this photo.', empty_completion: 'O Claude não retornou nada. Tente um pedido mais simples.', prompt_too_large: 'That request is too long. Shorten it and try again.', upstream_error: 'The connection to Claude dropped before it finished.'
 };
 async function askClaude(text) {
+  // Versão local: nenhuma foto nem pedido é enviado para o Claude ou outro serviço.
+  askUI({ text: 'O Claude está desativado nesta cópia. Nada é enviado para fora do seu dispositivo.' }); return;
   text = String(text || '').trim(); if (!text || !S.sample) return;
   if (askBusy) return; const now = Date.now();
   if (now < askCool) { askUI({ text: 'Give it ' + Math.ceil((askCool - now) / 1000) + ' more seconds before asking again.' }); return; }
@@ -8972,7 +8974,7 @@ function boot() {
   LIB.ready = ready;
   if (!GL) toast('Este navegador não tem WebGL2: usando o pipeline reduzido em canvas', 4200);
   // capabilities arrive later, or never; the page is complete without them
-  const cl = window.claude;
+  const cl = null; // sem recursos do claude.ai nesta cópia
   if (cl && typeof cl.use === 'function') {
     try { cl.use('sample').then(s => { if (s && !S.sample) { S.sample = s; showAsk(true); } }, () => {}); } catch (e) {}
     try { cl.use('downloads').then(d => { if (d && !S.downloads) S.downloads = d; }, () => {}); } catch (e) {}
